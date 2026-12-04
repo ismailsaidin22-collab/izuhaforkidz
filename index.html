@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b7fe0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Izuha Kidz">
+<title>Izuha for Kidz — Belajar jadi seru!</title>
+<style>
+:root{--b1:#2eb7f0;--b2:#1b7fe0;--acc:#ffc233;--acc2:#ff7a59;--bg:#eaf7ff;--sf:#fff;--tx:#14354d;--mu:#5f7d92;--ln:#d3e9f7;--sh:0 8px 22px rgba(27,127,224,.14);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-p="permen"]{--b1:#ff8fc2;--b2:#b565e8;--acc:#ffd24a;--acc2:#ff6f91;--bg:#fff0f8;--ln:#f6d6ea;--tx:#4a2146;--mu:#8c6585;--sh:0 8px 22px rgba(181,101,232,.16)}
+:root[data-p="hutan"]{--b1:#5fd18a;--b2:#1f9d6a;--acc:#ffd24a;--acc2:#ff8a3d;--bg:#eefbf1;--ln:#d2efdc;--tx:#17402c;--mu:#5c8670;--sh:0 8px 22px rgba(31,157,106,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1b27;--sf:#162a3a;--tx:#eaf4fb;--mu:#9bb4c7;--ln:#27415a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1b27;--sf:#162a3a;--tx:#eaf4fb;--mu:#9bb4c7;--ln:#27415a}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Fredoka","Nunito","Trebuchet MS",system-ui,sans-serif;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--sf) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.ib{width:42px;height:42px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;font-size:1.2rem}
+.logo{text-align:center;line-height:1;font-weight:700;color:var(--b2);font-size:1.4rem;letter-spacing:.04em}
+.logo small{display:block;font-size:.62rem;letter-spacing:.3em;color:var(--mu);margin-top:3px}
+.hero{margin:18px 0;border-radius:26px;color:#fff;background:linear-gradient(135deg,var(--b1),var(--b2));padding:34px 28px 40px;position:relative;overflow:hidden;box-shadow:var(--sh);min-height:210px}
+.slide{display:none;max-width:560px}.slide.on{display:block}
+.slide h1{margin:0 0 8px;font-size:clamp(1.6rem,4.6vw,2.7rem);line-height:1.12}
+.slide p{margin:0 0 16px;opacity:.95}
+.hero .em{position:absolute;right:18px;bottom:6px;width:clamp(170px,34vw,380px);pointer-events:none}.hero .em svg{width:100%;height:auto;display:block}@media(max-width:600px){.hero{padding-bottom:150px}}
+.dots{position:absolute;left:28px;bottom:14px;display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:9px;background:#fff;opacity:.5;transition:.2s}.dots i.on{width:24px;opacity:1}
+.btn{border:0;border-radius:99px;padding:10px 20px;font-weight:700;background:#fff;color:var(--b2);box-shadow:0 4px 0 rgba(0,0,0,.14)}
+.btn.o{background:var(--acc2);color:#fff}
+.top{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.top{grid-template-columns:1fr 1fr}}
+.card2{background:var(--sf);border-radius:24px;padding:18px;box-shadow:var(--sh);border:1px solid var(--ln)}
+.prof h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.who{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:18px;padding:10px}
+.av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:1.7rem;border:0}
+.who b{display:block}.who span{color:var(--mu);font-size:.85rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:8px 12px;font-weight:600;font-size:.9rem}
+.tg{background:#ff4f6d;color:#fff;font-size:.65rem;border-radius:6px;padding:1px 6px;margin-left:4px}
+.find{background:linear-gradient(135deg,var(--b2),var(--b1));color:#fff;border:0}
+.find .hd{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.hex{width:54px;height:60px;background:#fff;color:var(--b2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font-weight:700}
+.find h3{margin:0}.find small{opacity:.9}
+.find input{width:100%;border:0;border-radius:14px;padding:14px;font:inherit;background:#fff;color:#14354d}
+.find .ex{font-size:.82rem;margin-top:8px;opacity:.95}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:16px 0}
+.mi{display:flex;gap:10px;align-items:center;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px;box-shadow:var(--sh)}
+.mi i{font-style:normal;width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:1.3rem;flex:none}
+.mi b{display:block;font-size:.95rem}.mi span{color:var(--mu);font-size:.75rem}
+section{margin:34px 0}
+.sh2{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sh2 .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem}
+.sh2 h2{margin:0;font-size:1.35rem}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px}
+.chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;padding:10px 4px;background:var(--sf);border:2px solid var(--ln);border-radius:18px;font-weight:600;font-size:.82rem}
+.chip i{font-style:normal;font-size:1.8rem}.chip.on{border-color:var(--b1);background:color-mix(in srgb,var(--b1) 16%,var(--sf))}
+.row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.cd{background:var(--sf);border:1px solid var(--ln);border-radius:22px;overflow:hidden;box-shadow:var(--sh);text-align:left;padding:0;display:flex;flex-direction:column}
+.row .cd{flex:0 0 210px;scroll-snap-align:start}
+.th{height:120px;display:grid;place-items:center;font-size:3.2rem;position:relative}
+.bd{position:absolute;top:8px;left:8px;background:#fff;color:#7a4b00;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:99px}
+.nw{position:absolute;top:8px;right:8px;background:#ff4f6d;color:#fff;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:99px}
+.cd .t{padding:10px 14px 14px}.cd h3{margin:0 0 3px;font-size:1rem}.cd p{margin:0;color:var(--mu);font-size:.84rem}
+.emp{color:var(--mu);padding:14px}
+#res{display:none}
+footer{background:var(--sf);border-top:1px solid var(--ln);margin-top:40px;padding:30px 0 90px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
+footer h4{margin:0 0 8px}footer a{display:block;color:var(--mu);text-decoration:none;padding:3px 0;font-size:.9rem}
+.cp{margin-top:20px;color:var(--mu);font-size:.82rem}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--acc2),var(--acc));font-size:1.5rem;box-shadow:var(--sh)}
+.ov{position:fixed;inset:0;background:rgba(10,30,50,.5);z-index:30;display:none}.ov.on{display:block}
+.dr{position:fixed;top:0;bottom:0;left:0;width:min(310px,86vw);z-index:31;background:linear-gradient(180deg,var(--b2),var(--b1));color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 18px;transform:translateX(-102%);transition:.25s;overflow-y:auto}
+.dr.on{transform:none}
+.dr h5{margin:18px 0 6px;font-size:.75rem;letter-spacing:.12em;opacity:.8}
+.dr button.l{display:flex;gap:12px;width:100%;background:none;border:0;color:#fff;padding:11px 10px;border-radius:12px;text-align:left;font-weight:500}
+.dr button.l:hover{background:rgba(255,255,255,.18)}
+.dr .x{background:none;border:0;color:#fff;font-size:1.4rem;margin-bottom:6px}
+.mo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:32;background:var(--sf);color:var(--tx);border-radius:26px;padding:24px;width:min(420px,90vw);display:none;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.mo.on{display:block}.mo h3{margin:0 0 8px}.mo .th{border-radius:18px;margin-bottom:12px}
+.mo input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;margin:10px 0}
+.mo .r{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.mo .btn.g{background:var(--bg);color:var(--tx);box-shadow:none}
+.av{overflow:hidden;padding:0;background:var(--acc)}.av svg{width:100%;height:100%;display:block}.kc{background:var(--sf);border:1px solid var(--ln);border-radius:24px;padding:16px;text-align:center;box-shadow:var(--sh)}.kc svg{height:150px;width:auto;max-width:100%}.kc h3{margin:8px 0 4px;font-size:1.4rem}.kc .ag{display:inline-block;background:var(--acc);color:#4a3200;font-weight:700;font-size:.78rem;border-radius:99px;padding:2px 12px}.gm{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.gm.on{display:flex}.gb{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--sf);border-bottom:1px solid var(--ln)}.gb .btn{padding:8px 16px}.gm iframe{flex:1;min-height:0;width:100%;border:0;background:#fff}.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;padding:8px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);font-weight:700}.tabs button.on{background:var(--b1);color:#fff;border-color:var(--b1)}.er{color:#e0405e;font-size:.85rem;min-height:1.2em}.sm{font-size:.82rem;color:var(--mu)}.lk{background:none;border:0;color:var(--b2);text-decoration:underline;padding:0;font-size:.85rem}.th2{display:flex;gap:10px;margin:10px 0}.th2 button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ln)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<button class="ib" id="mb" aria-label="Menu">☰</button>
+<div class="logo">IZUHA<small>FOR KIDZ</small></div>
+<button class="ib" id="sb" aria-label="Bagikan">🔗</button>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<div class="em" id="em"></div>
+<div id="sl"></div>
+<div class="dots" id="dots"></div>
+</div>
+
+<div class="top">
+<div class="card2 prof">
+<h3>Profil <button class="pill" data-a="ortu">Mode Orang Tua</button></h3>
+<div class="who"><button class="av" data-a="avatar" aria-label="Ganti avatar" id="av"></button><div><b id="nm">I · 7 tahun</b><span>⭐ 12 bintang · 🔥 3 hari berturut</span></div></div>
+<div class="pills">
+<button class="pill" data-a="saran">✨ Saran Orang Tua<span class="tg">BARU</span></button>
+<button class="pill" data-a="go" data-t="game">🎮 Game</button>
+<button class="pill" data-a="go" data-t="film">🎬 Film</button>
+</div>
+</div>
+<div class="card2 find">
+<div class="hd"><div class="hex">IZ</div><div><h3>Cari konten seru</h3><small id="cnt"></small></div></div>
+<input id="q" type="search" placeholder="Cari: angka, huruf, doa, petualangan…">
+<div class="ex">Contoh: ketik “angka” untuk melihat game berhitung.</div>
+</div>
+</div>
+
+<div class="menu" id="menu"></div>
+
+<section id="res"><div class="sh2"><div class="ic" style="background:var(--acc)">🔎</div><h2>Hasil pencarian</h2></div><div class="grid" id="resg"></div></section>
+
+<section id="kenal"><div class="sh2"><div class="ic" style="background:var(--acc)">👋</div><h2>Kenalan sama I, Zu, dan Ha</h2></div><div class="grid" id="kn"></div></section>
+
+<section id="baru"><div class="sh2"><div class="ic" style="background:var(--acc)">✨</div><h2>Yang Baru Dibuka</h2></div><div class="row" id="rn"></div></section>
+
+<section id="game"><div class="sh2"><div class="ic" style="background:#9be8b4">🎮</div><h2>Main Game Sambil Belajar</h2></div><div class="chips" id="gc"></div><div class="grid" id="gg"></div></section>
+
+<section id="film"><div class="sh2"><div class="ic" style="background:#ffb9aa">🍿</div><h2>Nonton Film Jadi Tahu Dunia</h2></div><div class="chips" id="fc"></div><div class="grid" id="fg"></div></section>
+
+<section id="audio"><div class="sh2"><div class="ic" style="background:#c8bfff">🎧</div><h2>Baca Buku, Dengar Suara</h2></div><div class="grid" id="ag"></div></section>
+</main>
+
+<footer><div class="wrap"><div class="fg">
+<div><h4>IZUHA for Kidz</h4><a>Belajar jadi seru!</a></div>
+<div><h4>Kerja Sama</h4><a href="#top">Brand Partner</a><a href="#top">Advertise</a></div>
+<div><h4>Info Legal</h4><a href="#top">Syarat &amp; Ketentuan</a><a href="#top">Privasi Anak</a><a href="#top">Kebijakan Refund</a></div>
+<div><h4>Pusat Bantuan</h4><a href="#top">FAQ</a><a href="#top">Cara Berlangganan</a><a href="#top">Pembayaran</a></div>
+</div><div class="cp">© 2026 IZUHA for Kidz · Support by IZUHA COMPANY</div></div></footer>
+
+<div class="gm" id="gm"><div class="gb"><button class="btn o" id="gx">✕ Tutup</button><b id="gmt"></b></div><iframe id="gf" title="Game"></iframe></div>
+<button class="fab" data-a="bantu" aria-label="Bantuan">💬</button>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr">
+<button class="x" id="dx" aria-label="Tutup">✕</button>
+<div class="logo" style="text-align:left;color:#fff">IZUHA<small style="color:#fff;opacity:.8">FOR KIDZ</small></div>
+<h5>MENU</h5>
+<button class="l" data-a="go" data-t="top">🏠 Beranda</button>
+<button class="l" data-a="go" data-t="game">🎮 Game</button>
+<button class="l" data-a="go" data-t="film">🎬 Film</button>
+<button class="l" data-a="go" data-t="audio">🎧 Audiobook</button>
+<button class="l" data-a="langganan">👑 Langganan</button>
+<button class="l" data-a="saran">💌 Saran Orang Tua</button>
+<button class="l" data-a="riwayat">📈 Riwayat Belajar</button>
+<h5>LAINNYA</h5>
+<button class="l" id="dins" style="display:none">📲 Pasang Aplikasi</button>
+<button class="l" data-a="tema">🎨 Ganti Tema</button>
+<button class="l" data-a="akun" id="dacc">👤 Masuk / Daftar</button>
+<button class="l" data-a="ortu">🔒 Mode Orang Tua</button>
+</aside>
+<div class="mo" id="mo"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const G=[
+["30 Hadist Pilihan","Hafalan hadist dengan suara dan bintang.","🌙","islam",0,1,"#9fe0c0","hadist"],
+["Petualangan Hafiz Kecil","Hafalan surat pendek Juz 30 lewat pulau-pulau.","🏝️","islam",0,1,"#a5d8ff","hafiz"],
+["Puzzle Huruf dan Angka","Susun hijaiyah, alfabet, dan angka.","🧩","bahasa",0,1,"#ffd166","edu"],
+["Kisah Nabi Cilik","Belajar akhlak lewat teka-teki.","🕌","islam",1,1,"#9fe0c0"],
+["Petualangan Angka 1","Berhitung benda di sekitar rumah.","🔢","matematika",0,0,"#ffd166"],
+["Petualangan Angka 2","Tambah-tambahan di padang savana.","➕","matematika",1,1,"#9be39b"],
+["Dapur Si Kancil","Belajar pengurangan sambil memasak.","🍳","matematika",1,1,"#ffb4a8"],
+["Pasar Sayur","Konsep perkalian lewat belanja.","🥕","matematika",1,0,"#ffcf8a"],
+["Rimba Huruf 1","Mengenal huruf A sampai Z.","🔤","bahasa",0,0,"#8fd3ff"],
+["Rimba Huruf 2","Vokal, konsonan, dan suku kata.","📖","bahasa",1,1,"#c3b5ff"],
+["Misi Planet Kata","Meluncur ke angkasa sambil membaca.","🚀","bahasa",1,0,"#a5b4fc"],
+["Laboratorium Cilik","Percobaan sains yang aman.","🧪","sains",1,1,"#8eeccf"],
+["Kebun Ajaib","Mengenal tumbuhan dan serangga.","🌱","sains",0,0,"#b6e388"],
+["Kanvas Warna-warni","Menggambar dan mewarnai bebas.","🎨","seni",0,0,"#ffb3d1"],
+["Orkestra Hewan","Susun nada dari suara hewan.","🎵","seni",1,0,"#ffe08a"],
+
+["Jelajah Pulau Misteri","Cari harta karun sambil berpikir.","🗺️","petualangan",1,0,"#8fd3ff"]];
+const GC=[["semua","Semua","⭐"],["islam","Islam","🕌"],["matematika","Matematika","🔢"],["bahasa","Membaca","📚"],["sains","Sains","🔬"],["seni","Seni","🎨"],["petualangan","Petualangan","🧭"]];
+const F=[
+["Kancil dan Kura-kura","Petualangan dua sahabat di hutan dan laut.","🐢","petualangan",0,0,"#8fd3ff"],
+["Misi ke Bulan","Mengenal luar angkasa bersama astronot cilik.","🌙","sains",1,1,"#c3b5ff"],
+["Para Penemu Hebat","Kisah lima penemu yang mengubah dunia.","💡","sains",1,1,"#ffe08a"],
+["Kisah Teladan","Cerita akhlak mulia untuk anak.","🌟","agama",1,0,"#9fe0c0"]];
+const FC=[["semua","Semua","⭐"],["agama","Agama","🕌"],["petualangan","Petualangan","🧭"],["sains","Sains","🔬"]];
+const A=[
+["Yuk Belajar Wudhu","Langkah wudhu dengan suara.","💧","audio",1,0,"#a5d8ff"],
+["Doa Harian Anak","Doa sehari-hari yang mudah dihafal.","🤲","audio",1,0,"#ffd6a5"],
+["Belajar Membaca 1","Membaca suku kata sambil mendengar.","📕","audio",1,1,"#ffadad"],
+["Belajar Membaca 2","Merangkai kata sederhana.","📗","audio",1,1,"#b6e388"],
+["Dongeng Sebelum Tidur","Cerita tenang untuk malam hari.","🌠","audio",0,0,"#c3b5ff"]];
+const GF={hadist:'games/hadist-30.html',hafiz:'games/hafiz-kecil.html',edu:'games/puzzle-huruf-angka.html'};
+const ALL=[...G,...F,...A];
+const slides=[["Belajar jadi seru banget!","Game, film, dan audiobook pilihan untuk si kecil. Aman dan tanpa iklan.","Lihat Game","game","🎒"],["Film animasi baru segera tayang","Petualangan seru dan penuh ilmu. Insya Allah tayang bulan depan.","Lihat Film","film","🎬"],["Calistung jadi menyenangkan","Puluhan game angka dan huruf menunggu di sini.","Mulai Belajar","game","🧮"]];
+const SK='#f5cfa6',SM='#8a3f2f',KD={I:{s:1,k:'#2e86de',p:'#2b2b3a'},Zu:{s:.8,k:'#43b97f',p:'#ffffff'},Ha:{s:.62,h:'#ff8fc2',g:'#ff6fae'}};
+function kid(n,face){const d=KD[n],s=face?1:d.s;let b;const sm=`<circle cx='36' cy='49' r='4.5' fill='#ff9aa2' opacity='.6'/><circle cx='64' cy='49' r='4.5' fill='#ff9aa2' opacity='.6'/><path d='M40 52Q50 63 60 52' stroke='${SM}' stroke-width='3' fill='none' stroke-linecap='round'/>`;
+if(d.g){b=`<path d='M22 86Q50 70 78 86L92 144H8Z' fill='${d.g}'/><rect x='12' y='80' width='14' height='36' rx='7' fill='${d.g}'/><rect x='74' y='80' width='14' height='36' rx='7' fill='${d.g}'/><circle cx='19' cy='118' r='6' fill='${SK}'/><circle cx='81' cy='118' r='6' fill='${SK}'/><ellipse cx='36' cy='145' rx='9' ry='4' fill='#7a3b5e'/><ellipse cx='64' cy='145' rx='9' ry='4' fill='#7a3b5e'/><path d='M50 6C24 6 14 28 16 52C18 70 28 82 50 82C72 82 82 70 84 52C86 28 76 6 50 6Z' fill='${d.h}'/><path d='M20 70Q50 100 80 70Q80 98 50 102Q20 98 20 70Z' fill='${d.h}'/><ellipse cx='50' cy='46' rx='22' ry='21' fill='${SK}'/>`}
+else{b=`<ellipse cx='38' cy='144' rx='10' ry='4.5' fill='#2b2b3a'/><ellipse cx='62' cy='144' rx='10' ry='4.5' fill='#2b2b3a'/><rect x='32' y='108' width='16' height='34' rx='6' fill='#3b4a6b'/><rect x='52' y='108' width='16' height='34' rx='6' fill='#3b4a6b'/><rect x='14' y='72' width='14' height='40' rx='7' fill='${d.k}'/><rect x='72' y='72' width='14' height='40' rx='7' fill='${d.k}'/><circle cx='21' cy='114' r='6' fill='${SK}'/><circle cx='79' cy='114' r='6' fill='${SK}'/><rect x='24' y='66' width='52' height='52' rx='18' fill='${d.k}'/><path d='M50 70V114' stroke='#ffffff' stroke-opacity='.6' stroke-width='2'/><circle cx='56' cy='84' r='2' fill='#fff'/><circle cx='56' cy='96' r='2' fill='#fff'/><circle cx='56' cy='108' r='2' fill='#fff'/><circle cx='50' cy='42' r='28' fill='${SK}'/><path d='M23 34Q23 8 50 8Q77 8 77 34Q50 24 23 34Z' fill='${d.p}' stroke='#00000033'/>`}
+return `<svg viewBox='${face?'12 4 76 76':'0 0 100 150'}' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Karakter ${n}'><g transform='translate(50 146) scale(${s}) translate(-50 -146)'>${b}${sm}</g></svg>`}
+const TRIO=`<svg viewBox='0 0 290 150' xmlns='http://www.w3.org/2000/svg'>`+['I','Zu','Ha'].map((n,i)=>`<svg x='${i*95}' y='0' width='100' height='150'>${kid(n)}</svg>`).join('')+`</svg>`;
+const KI={I:['I','7 tahun','Si sulung yang suka berhitung dan membaca. Pemandu setiap petualangan.'],Zu:['Zu','4 tahun','Si tengah yang penasaran dan suka bertanya tentang apa saja.'],Ha:['Ha','2 tahun','Si bungsu yang ceria, suka bernyanyi dan tertawa.']};
+$('#kn').innerHTML=Object.keys(KI).map(k=>`<div class="kc">${kid(k)}<h3>${KI[k][0]}</h3><span class="ag">${KI[k][1]}</span><p style="color:var(--mu);font-size:.88rem;margin:8px 0 0">${KI[k][2]}</p></div>`).join('');
+$('#av').innerHTML=kid('I',1);
+let si=0;
+function drawSl(){const s=slides[si];$('#sl').innerHTML=`<div class="slide on"><h1>${s[0]}</h1><p>${s[1]}</p><button class="btn" data-a="go" data-t="${s[3]}">${s[2]}</button></div>`;$('#em').innerHTML=TRIO;$('#dots').innerHTML=slides.map((_,i)=>`<i class="${i===si?'on':''}"></i>`).join('')}
+drawSl();setInterval(()=>{si=(si+1)%slides.length;drawSl()},5000);
+const MENU=[["📚","Katalog","Semua konten","go","game"],["✏️","Saran","Masukan orang tua","saran"],["📈","Riwayat","Progres belajar","riwayat"],["👑","Langganan","Buka semua akses","langganan"],["🎬","Demo","Coba dulu gratis","go","film"],["🏅","Lencana","Koleksi bintang","lencana"],["ℹ️","Tentang","Profil Izuha","tentang"],["🎨","Ganti tema","Pilih warna","tema"]];
+$('#menu').innerHTML=MENU.map(m=>`<button class="mi" data-a="${m[3]}" data-t="${m[4]||''}"><i>${m[0]}</i><div><b>${m[1]}</b><span>${m[2]}</span></div></button>`).join('');
+$('#cnt').textContent=ALL.length+' konten tersedia';
+const idx=x=>ALL.indexOf(x);
+const card=x=>`<button class="cd" data-a="item" data-i="${idx(x)}"><div class="th" style="background:${x[6]}">${x[2]}${x[4]?'<span class="bd">👑 Premium</span>':''}${x[5]?'<span class="nw">Baru</span>':''}</div><div class="t"><h3>${x[0]}</h3><p>${x[1]}</p></div></button>`;
+const fill=(id,l)=>$(id).innerHTML=l.length?l.map(card).join(''):'<div class="emp">Belum ada konten.</div>';
+function chips(id,cats,list,gid){const el=$(id);let cur='semua';const d=()=>{el.innerHTML=cats.map(c=>`<button class="chip ${c[0]===cur?'on':''}" data-k="${c[0]}"><i>${c[2]}</i>${c[1]}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;d();fill(gid,cur==='semua'?list:list.filter(x=>x[3]===cur))})};d();fill(gid,list)}
+fill('#rn',ALL.filter(x=>x[5]));chips('#gc',GC,G,'#gg');chips('#fc',FC,F,'#fg');fill('#ag',A);
+$('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();$('#res').style.display=v?'block':'none';if(v)fill('#resg',ALL.filter(x=>(x[0]+' '+x[1]+' '+x[3]).toLowerCase().includes(v)))});
+const open=(on)=>{$('#dr').classList.toggle('on',on);$('#ov').classList.toggle('on',on)};
+$('#mb').onclick=()=>open(true);$('#dx').onclick=()=>open(false);
+const modal=h=>{$('#mo').innerHTML=h;$('#mo').classList.add('on');$('#ov').classList.add('on')};
+const closeM=()=>{$('#mo').classList.remove('on');$('#ov').classList.remove('on');$('#dr').classList.remove('on')};
+$('#ov').onclick=closeM;
+const info=(t,p)=>modal(`<h3>${t}</h3><p>${p}</p><div class="r"><button class="btn o" data-a="x">Oke</button></div>`);
+const AV=['I','Zu','Ha'];let ai=0;
+function pal(p){document.documentElement.dataset.p=p;try{localStorage.setItem('izk-p',p)}catch(e){}}
+try{const p=localStorage.getItem('izk-p');if(p)document.documentElement.dataset.p=p}catch(e){}
+function gate(){const a=3+Math.floor(Math.random()*6),b=4+Math.floor(Math.random()*5);modal(`<h3>🔒 Khusus Orang Tua</h3><p>Jawab dulu ya: berapa ${a} + ${b}?</p><input id="ga" inputmode="numeric" placeholder="Jawaban"><div id="gm" style="color:#e0405e;font-size:.85rem"></div><div class="r"><button class="btn g" data-a="x">Batal</button><button class="btn o" id="gok">Masuk</button></div>`);$('#gok').onclick=()=>{if(+$('#ga').value===a+b){info('Mode Orang Tua','Di sini nanti ada batas waktu main, laporan progres, dan pengaturan langganan.')}else $('#gm').textContent='Belum tepat, coba lagi.'}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
+if(a==='go'){closeM();const id=t.dataset.t;(id==='top'?document.body:$('#'+id)).scrollIntoView({behavior:'smooth'})}
+else if(a==='x')closeM();
+else if(a==='avatar'){ai=(ai+1)%AV.length;$('#av').innerHTML=kid(AV[ai],1);$('#nm').textContent=KI[AV[ai]][0]+' · '+KI[AV[ai]][1];window.IZ&&IZ.saveProfile&&IZ.saveProfile({avatar:ai})}
+else if(a==='ortu'){closeM();gate()}
+else if(a==='tema'){closeM();modal(`<h3>🎨 Pilih Warna</h3><div class="th2"><button data-a="p" data-p="langit" style="background:linear-gradient(135deg,#2eb7f0,#1b7fe0)"></button><button data-a="p" data-p="permen" style="background:linear-gradient(135deg,#ff8fc2,#b565e8)"></button><button data-a="p" data-p="hutan" style="background:linear-gradient(135deg,#5fd18a,#1f9d6a)"></button></div><div class="r"><button class="btn o" data-a="x">Selesai</button></div>`)}
+else if(a==='p')pal(t.dataset.p);
+else if(a==='akun'){closeM();const z=window.IZ;if(!z||!z.configured)info('Firebase belum diisi','Isi file firebase-config.js lalu muat ulang halaman. Langkahnya ada di README.');else if(z.user){modal('<h3>Akun</h3><p id="lgU"></p><div class="r"><button class="btn g" data-a="x">Tutup</button><button class="btn o" data-a="keluar">Keluar</button></div>');$('#lgU').textContent=z.user.email}else authModal('masuk')}
+else if(a==='keluar'){IZ.signOut();closeM()}
+else if(a==='am'){authModal(t.dataset.m)}
+else if(a==='play'){if(need())return;closeM();const k=t.dataset.g;$('#gmt').textContent=ALL.find(x=>x[7]===k)[0];openGame(k)}
+else if(a==='item'){if(need())return;const x=ALL[+t.dataset.i];modal(`<div class="th" style="background:${x[6]}">${x[2]}</div><h3>${x[0]}</h3><p>${x[1]}</p><div class="r"><button class="btn g" data-a="x">Tutup</button>${x[4]?'<button class="btn o" data-a="langganan">👑 Buka Akses</button>':(x[7]?`<button class="btn o" data-a="play" data-g="${x[7]}">▶ Main</button>`:'<button class="btn g" data-a="x">Segera hadir</button>')}</div>`)}
+else if(a==='langganan'){closeM();modal(`<h3>👑 Langganan</h3><p>Gratis: sebagian game dan film. Premium: semua game, film, dan audiobook tanpa batas, tanpa iklan.</p><div class="r"><button class="btn g" data-a="x">Nanti</button><button class="btn o" data-a="x">Lihat Paket</button></div>`)}
+else if(a==='saran'){closeM();info('Saran Orang Tua','Tulis masukan atau request konten di sini. Fitur kirim akan disambungkan ke database.')}
+else if(a==='riwayat'){closeM();info('Riwayat Belajar','Progres harian, game yang sering dimainkan, dan total waktu belajar akan tampil di sini.')}
+else if(a==='lencana'){info('Lencana','Kumpulkan bintang dari tiap game untuk membuka lencana dan stiker koleksi.')}
+else if(a==='tentang'){info('Tentang Izuha for Kidz','Platform belajar anak yang aman, menyenangkan, dan tanpa iklan.')}
+else if(a==='bantu'){info('Bantuan','Butuh bantuan? Minta orang tua membuka menu Saran Orang Tua atau FAQ.')}
+});
+async function openGame(k){const f=GF[k];try{const r=await fetch(f);const tx=r.ok?await r.text():'';if(!r.ok||tx.includes('Izuha for Kidz \u2014')){info('File game tidak ditemukan','Server tidak menemukan '+f+'. Pastikan folder games ikut diunggah bersama index.html.');return}}catch(e){}$('#gf').src=f;$('#gm').classList.add('on');document.body.style.overflow='hidden'}
+const gclose=()=>{$('#gm').classList.remove('on');$('#gf').src='about:blank';document.body.style.overflow=''};$('#gx').onclick=gclose;window.addEventListener('message',e=>{if(e.data==='izk-close')gclose()});
+function need(){const z=window.IZ;if(!z||!z.required)return false;if(z.loading){info('Sebentar ya','Sedang memeriksa akun…');return true}if(z.user)return false;authModal('daftar');return true}
+const AE={'auth/invalid-credential':'Email atau kata sandi salah.','auth/invalid-email':'Format email belum benar.','auth/email-already-in-use':'Email sudah terdaftar, coba Masuk.','auth/weak-password':'Kata sandi minimal 6 karakter.','auth/popup-closed-by-user':'Jendela Google ditutup.','auth/too-many-requests':'Terlalu banyak percobaan, coba lagi nanti.','auth/network-request-failed':'Periksa koneksi internet.'};
+function authModal(m){const d=m==='daftar';modal(`<h3>${d?'Daftar Orang Tua':'Masuk'}</h3><div class="tabs"><button data-a="am" data-m="masuk" class="${d?'':'on'}">Masuk</button><button data-a="am" data-m="daftar" class="${d?'on':''}">Daftar</button></div>${d?'<input id="lgN" placeholder="Nama orang tua/wali" autocomplete="name">':''}<input id="lgE" type="email" placeholder="Email" autocomplete="email"><input id="lgP" type="password" placeholder="Kata sandi (min. 6 karakter)" autocomplete="${d?'new-password':'current-password'}">${d?'<label class="sm"><input id="lgK" type="checkbox" style="width:auto;margin:0 6px 0 0">Saya orang tua/wali dan menyetujui Syarat serta Kebijakan Privasi Anak.</label>':'<button class="lk" id="lgF">Lupa kata sandi?</button>'}<div class="er" id="lgX"></div><div class="r"><button class="btn g" id="lgG">Google</button><button class="btn o" id="lgO">${d?'Daftar':'Masuk'}</button></div>`);
+const er=t=>$('#lgX').textContent=t,run=async f=>{er('');try{await f();closeM()}catch(e){er(AE[e.code]||'Terjadi kendala, coba lagi.')}};
+$('#lgO').onclick=()=>{const e=$('#lgE').value.trim(),p=$('#lgP').value;if(!e||!p)return er('Isi email dan kata sandi dulu.');if(d){const n=$('#lgN').value.trim();if(!n)return er('Isi nama dulu.');if(!$('#lgK').checked)return er('Centang persetujuan dulu ya.');run(()=>IZ.signUp(n,e,p))}else run(()=>IZ.signIn(e,p))};
+$('#lgG').onclick=()=>{if(d&&!$('#lgK').checked)return er('Centang persetujuan dulu ya.');run(()=>IZ.google())};
+if(!d)$('#lgF').onclick=async()=>{const e=$('#lgE').value.trim();if(!e)return er('Isi email dulu, lalu tekan lagi.');try{await IZ.reset(e);er('Tautan atur ulang dikirim ke email.')}catch(x){er(AE[x.code]||'Terjadi kendala.')}}}
+addEventListener('iz-auth',()=>{const z=window.IZ;$('#dacc').textContent=z.user?'👤 '+(z.user.displayName||z.user.email)+' (Akun)':'👤 Masuk / Daftar';if(z.profile&&typeof z.profile.avatar==='number'&&AV[z.profile.avatar]){ai=z.profile.avatar;$('#av').innerHTML=kid(AV[ai],1);$('#nm').textContent=KI[AV[ai]][0]+' \u00b7 '+KI[AV[ai]][1]}});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#dins').style.display='flex'});
+$('#dins').onclick=async()=>{if(!dip)return;closeM();dip.prompt();await dip.userChoice;dip=null;$('#dins').style.display='none'};
+addEventListener('appinstalled',()=>{$('#dins').style.display='none'});
+$('#sb').onclick=()=>info('Bagikan','Salin alamat halaman ini dari bilah alamat browser untuk dibagikan.');
+</script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

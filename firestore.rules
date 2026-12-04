@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      // Pendaftaran: hanya boleh paket gratis.
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.plan == 'free';
+      // Pengguna hanya boleh mengubah nama dan avatar. Paket (plan) hanya lewat server.
+      allow update: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','avatar']);
+      allow delete: if false;
+    }
+  }
+}

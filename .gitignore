@@ -1,0 +1,20 @@
+# File sistem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Vercel dan Firebase (folder bantu yang dibuat otomatis)
+.vercel/
+.firebase/
+firebase-debug.log
+
+# Rahasia: JANGAN PERNAH diunggah ke GitHub
+.env
+.env.*
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+# Lain-lain
+node_modules/
+*.log
+*.zip
