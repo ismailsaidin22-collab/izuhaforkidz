@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hafalan 30 Hadist Pilihan – MI Kelas 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fdf6e3;--bg2:#e6f4ea;--card:#ffffff;--ink:#1f3b34;--sub:#5d756e;--pri:#0f8a6b;--pri2:#0a6b53;--gold:#e9a825;--soft:#e3f3ec;--line:#d6e6de;--shadow:0 10px 30px rgba(15,138,107,.15);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10211d;--bg2:#0c1a17;--card:#17302a;--ink:#eaf6f1;--sub:#a3c2b8;--pri:#3fc9a0;--pri2:#2aa981;--gold:#f2bd4b;--soft:#1f3f37;--line:#2a4d44;--shadow:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#10211d;--bg2:#0c1a17;--card:#17302a;--ink:#eaf6f1;--sub:#a3c2b8;--pri:#3fc9a0;--pri2:#2aa981;--gold:#f2bd4b;--soft:#1f3f37;--line:#2a4d44;--shadow:0 10px 30px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Fredoka",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+header{text-align:center;padding:8px 0 14px}
+header .mini{color:var(--sub);font-size:.95rem;letter-spacing:.04em}
+h1{margin:4px 0 2px;font-size:clamp(1.6rem,6vw,2.2rem);color:var(--pri2)}
+.prog{background:var(--soft);border-radius:999px;height:14px;overflow:hidden;margin:12px auto 6px;max-width:420px;border:1px solid var(--line)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--gold));border-radius:999px;transition:width .4s}
+.stat{font-weight:500;color:var(--sub)}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:22px 18px 20px;text-align:center;position:relative;border:2px solid var(--line);margin-top:10px}
+.card::before{content:"";position:absolute;inset:8px;border:2px dashed var(--line);border-radius:22px;pointer-events:none}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#3a2a00;font-weight:600;padding:4px 18px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.emo{font-size:3.4rem;margin-top:10px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.ar{font-family:"Amiri","Traditional Arabic",serif;direction:rtl;font-size:clamp(2rem,8vw,2.9rem);line-height:2;margin:8px 4px;color:var(--pri2);cursor:pointer;transition:filter .3s}
+.ar.hide{filter:blur(12px)}
+.tap{font-size:.85rem;color:var(--sub);min-height:1.2em}
+.arti{background:var(--soft);border-radius:18px;padding:12px 14px;font-size:1.2rem;font-weight:500;margin:10px 4px}
+.rawi{display:inline-block;color:var(--sub);font-size:.9rem;margin-top:4px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;border:0;border-radius:16px;padding:11px 16px;cursor:pointer;background:var(--soft);color:var(--ink);font-weight:500;border:2px solid var(--line);min-height:46px}
+button:active{transform:scale(.96)}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri2)}
+button.on{background:var(--gold);color:#3a2a00;border-color:var(--gold)}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav button{flex:1;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:22px}
+.grid button{padding:0;min-height:46px;border-radius:14px}
+.grid button.done{background:var(--pri);color:#fff;border-color:var(--pri2)}
+.grid button.cur{outline:3px solid var(--gold)}
+.win{display:none;text-align:center;margin-top:16px;padding:14px;border-radius:20px;background:var(--gold);color:#3a2a00;font-weight:600}
+footer{text-align:center;color:var(--sub);font-size:.85rem;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="mini">MI Kelas 1 · Ayo Menghafal</div>
+<h1>🌙 30 Hadist Pilihan</h1>
+<div class="prog"><i id="bar"></i></div>
+<div class="stat" id="stat"></div>
+</header>
+<div class="win" id="win">🎉 Masya Allah! Kamu hafal semua 30 hadist! 🏆</div>
+<main class="card" id="card">
+<div class="badge" id="no"></div>
+<div class="emo" id="emo"></div>
+<div class="ar" id="ar" title="Ketuk untuk membuka/menutup"></div>
+<div class="tap" id="tap"></div>
+<div class="arti" id="arti"></div>
+<div class="rawi" id="rawi"></div>
+<div class="row">
+<button id="say">🔊 Dengarkan</button>
+<button id="cover">🙈 Tutup Teks Arab</button>
+<button id="ok" class="pri">⭐ Sudah Hafal</button>
+</div>
+<div class="nav"><button id="prev">← Sebelumnya</button><button id="next" class="pri">Berikutnya →</button></div>
+</main>
+<div class="grid" id="grid"></div>
+<footer>Ketuk nomor untuk pindah hadist. Ulangi sampai lancar ya! 💚</footer>
+</div>
+<script>
+var H=[
+["إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ","Sesungguhnya amal itu tergantung pada niatnya.","HR. Bukhari & Muslim","💭"],
+["الطُّهُورُ شَطْرُ الْإِيمَانِ","Bersuci (kebersihan) adalah sebagian dari iman.","HR. Muslim","🧼"],
+["تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ صَدَقَةٌ","Senyummu di depan saudaramu adalah sedekah.","HR. Tirmidzi","😊"],
+["الدِّينُ النَّصِيحَةُ","Agama adalah saling menasihati dalam kebaikan.","HR. Muslim","🤝"],
+["لَا تَغْضَبْ","Janganlah engkau marah.","HR. Bukhari","🌈"],
+["الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ","Perkataan yang baik adalah sedekah.","HR. Bukhari & Muslim","💬"],
+["الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ","Muslim sejati adalah orang yang membuat muslim lain selamat dari lisan dan tangannya.","HR. Bukhari & Muslim","🕊️"],
+["خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ","Sebaik-baik kalian adalah yang belajar Al-Qur’an dan mengajarkannya.","HR. Bukhari","📖"],
+["الدَّالُّ عَلَى الْخَيْرِ كَفَاعِلِهِ","Orang yang menunjukkan kebaikan seperti orang yang melakukannya.","HR. Tirmidzi","🧭"],
+["مَنْ لَا يَرْحَمْ لَا يُرْحَمْ","Siapa yang tidak menyayangi, tidak akan disayangi.","HR. Bukhari & Muslim","🐱"],
+["الْحَيَاءُ مِنَ الْإِيمَانِ","Malu (berbuat buruk) adalah bagian dari iman.","HR. Bukhari & Muslim","🌸"],
+["اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ","Bertakwalah kepada Allah di mana saja kamu berada.","HR. Tirmidzi","🌙"],
+["لَا ضَرَرَ وَلَا ضِرَارَ","Jangan membahayakan diri sendiri dan jangan membahayakan orang lain.","HR. Ibnu Majah","🛡️"],
+["الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا","Orang mukmin bagi mukmin lainnya seperti bangunan yang saling menguatkan.","HR. Bukhari & Muslim","🧱"],
+["أَفْشُوا السَّلَامَ بَيْنَكُمْ","Sebarkanlah salam di antara kalian.","HR. Muslim","👋"],
+["الصَّلَاةُ نُورٌ","Shalat adalah cahaya.","HR. Muslim","🕌"],
+["الصَّدَقَةُ بُرْهَانٌ","Sedekah adalah bukti (keimanan).","HR. Muslim","🪙"],
+["الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى","Tangan yang memberi lebih baik daripada tangan yang meminta.","HR. Bukhari & Muslim","🎁"],
+["أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ","Amal yang paling dicintai Allah adalah yang terus-menerus walaupun sedikit.","HR. Bukhari & Muslim","🔁"],
+["لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","Belum sempurna iman seseorang sampai ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya.","HR. Bukhari & Muslim","💞"],
+["مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ","Siapa yang beriman kepada Allah dan hari akhir, hendaklah berkata baik atau diam.","HR. Bukhari & Muslim","🤐"],
+["الْمُسْلِمُ أَخُو الْمُسْلِمِ","Seorang muslim adalah saudara bagi muslim lainnya.","HR. Bukhari & Muslim","🧑‍🤝‍🧑"],
+["خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ","Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain.","HR. Thabrani","🌳"],
+["إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ","Sesungguhnya Allah itu indah dan menyukai keindahan.","HR. Muslim","🌺"],
+["أُمُّكَ ثُمَّ أُمُّكَ ثُمَّ أُمُّكَ ثُمَّ أَبُوكَ","Ibumu, lalu ibumu, lalu ibumu, kemudian ayahmu (yang paling berhak kamu hormati).","HR. Bukhari & Muslim","👩‍👧"],
+["رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ","Ridha Allah ada pada ridha orang tua.","HR. Tirmidzi","👨‍👩‍👧"],
+["سَمِّ اللَّهَ وَكُلْ بِيَمِينِكَ وَكُلْ مِمَّا يَلِيكَ","Bacalah bismillah, makanlah dengan tangan kanan, dan makanlah dari yang terdekat denganmu.","HR. Bukhari & Muslim","🍽️"],
+["الدُّعَاءُ هُوَ الْعِبَادَةُ","Doa adalah ibadah.","HR. Tirmidzi","🤲"],
+["طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ","Menuntut ilmu wajib bagi setiap muslim.","HR. Ibnu Majah","🎒"],
+["عَلَيْكُمْ بِالصِّدْقِ","Hendaklah kalian selalu jujur.","HR. Bukhari & Muslim","⭐"]
+];
+var i=0,hidden=false,done={};
+var $=function(x){return document.getElementById(x)};
+try{done=JSON.parse(localStorage.getItem("hadist30")||"{}")}catch(e){done={}}
+function save(){try{localStorage.setItem("hadist30",JSON.stringify(done))}catch(e){}}
+function count(){var n=0;for(var k in done)if(done[k])n++;return n}
+function render(){
+var h=H[i];
+$("no").textContent="Hadist "+(i+1)+" dari 30";
+$("emo").textContent=h[3];
+$("ar").textContent=h[0];
+$("arti").textContent="“"+h[1]+"”";
+$("rawi").textContent=h[2];
+$("ar").classList.toggle("hide",hidden);
+$("tap").textContent=hidden?"Ketuk tulisan Arab untuk mengintip 👀":"";
+$("cover").textContent=hidden?"👀 Buka Teks Arab":"🙈 Tutup Teks Arab";
+$("cover").classList.toggle("on",hidden);
+var ok=!!done[i];
+$("ok").textContent=ok?"✅ Sudah Hafal":"⭐ Sudah Hafal";
+$("ok").className=ok?"on":"pri";
+var n=count();
+$("bar").style.width=(n/30*100)+"%";
+$("stat").textContent="⭐ "+n+" dari 30 hadist sudah hafal";
+$("win").style.display=n===30?"block":"none";
+var g=$("grid");g.innerHTML="";
+for(var j=0;j<30;j++){(function(j){
+var b=document.createElement("button");
+b.textContent=j+1;
+b.className=(done[j]?"done ":"")+(j===i?"cur":"");
+b.onclick=function(){i=j;render()};
+g.appendChild(b)})(j)}
+}
+$("prev").onclick=function(){i=(i+29)%30;render()};
+$("next").onclick=function(){i=(i+1)%30;render()};
+$("ok").onclick=function(){done[i]=!done[i];save();render()};
+$("cover").onclick=function(){hidden=!hidden;render()};
+$("ar").onclick=function(){if(hidden){this.classList.toggle("hide")}};
+var au=null;
+function note(t){$("tap").textContent=t}
+function online(){
+try{
+if(au)au.pause();
+au=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q="+encodeURIComponent(H[i][0]));
+var p=au.play();
+if(p&&p.catch)p.catch(function(){note("Suara belum bisa diputar. Cek internet ya 🙏")});
+}catch(e){note("Suara belum bisa diputar di perangkat ini 🙏")}
+}
+$("say").onclick=function(){
+if("speechSynthesis" in window&&window.SpeechSynthesisUtterance){
+try{
+speechSynthesis.cancel();
+var u=new SpeechSynthesisUtterance(H[i][0]);
+u.lang="ar-SA";u.rate=.6;
+u.onerror=online;
+speechSynthesis.speak(u);
+return;
+}catch(e){}
+}
+online();
+};
+document.addEventListener("keydown",function(e){
+if(e.key==="ArrowRight")$("next").click();
+if(e.key==="ArrowLeft")$("prev").click();
+});
+render();
+</script>
+</body>
+</html>

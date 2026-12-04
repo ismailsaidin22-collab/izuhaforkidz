@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Hafiz Kecil – Surat Pendek Juz 30</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#dff1ff;--bg2:#fff4d6;--card:#fff;--ink:#1d2b50;--sub:#5a6b8f;--pri:#2e9e4f;--pri2:#1f7a3a;--gold:#f6b81a;--soft:#e8f0ff;--line:#cfdcf7;--ok:#22a06b;--bad:#e5484d;--shadow:0 10px 28px rgba(46,158,79,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a3a;--bg2:#1d2c63;--card:#18265a;--ink:#eef2ff;--sub:#a9b7e6;--pri:#6c93ff;--pri2:#4f78f0;--gold:#ffc83d;--soft:#223272;--line:#33468c;--shadow:0 10px 28px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#0e1a3a;--bg2:#1d2c63;--card:#18265a;--ink:#eef2ff;--sub:#a9b7e6;--pri:#6c93ff;--pri2:#4f78f0;--gold:#ffc83d;--soft:#223272;--line:#33468c;--shadow:0 10px 28px rgba(0,0,0,.45)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Fredoka",system-ui,sans-serif;color:var(--ink);background:linear-gradient(170deg,var(--bg),var(--bg2));min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:14px 16px 36px}
+.marq{overflow:hidden;background:var(--pri);color:#fff;border-radius:999px;padding:8px 0;box-shadow:var(--shadow)}
+.marq .tr{display:inline-flex;white-space:nowrap;animation:run 30s linear infinite}
+.marq span{padding-right:60px;font-weight:500}
+@keyframes run{to{transform:translateX(-50%)}}
+header{text-align:center;padding:12px 0 6px}
+h1{margin:0;font-size:clamp(1.5rem,6vw,2.1rem);color:var(--pri2)}
+.mini{color:var(--sub)}
+.prog{background:var(--soft);border-radius:999px;height:14px;overflow:hidden;margin:10px auto 4px;max-width:420px;border:1px solid var(--line)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--gold));transition:width .4s}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:22px 16px;text-align:center;margin-top:12px}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.isle{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:24px;background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow);min-height:132px}
+.isle .ie{font-size:2.4rem}
+.isle small{color:var(--sub)}
+.isle em{font-style:normal}
+.isle.open{border-color:var(--gold);animation:pulse 1.8s infinite}
+.isle.done{background:var(--soft)}
+.isle.lock{opacity:.55}
+@keyframes pulse{50%{transform:scale(1.03)}}
+button{font:inherit;color:var(--ink);cursor:pointer;border-radius:16px;border:2px solid var(--line);background:var(--soft);padding:11px 16px;font-weight:500;min-height:46px}
+button:active{transform:scale(.96)}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri2)}
+.big{font-size:4rem;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.sn{font-family:"Amiri",serif;font-size:2rem;color:var(--pri2);direction:rtl}
+.bubble{background:var(--soft);border-radius:20px;padding:14px;margin:12px 0;font-size:1.1rem;line-height:1.6;text-align:left}
+.ar{font-family:"Amiri","Traditional Arabic",serif;direction:rtl;font-size:clamp(2rem,8vw,2.7rem);line-height:2.1;color:var(--pri2);margin:6px 0}
+.arti{background:var(--soft);border-radius:18px;padding:10px 14px;font-size:1.1rem}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.dots{color:var(--sub);margin-bottom:4px}
+.picked{min-height:54px;display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.picked div,.opt{font-family:"Amiri",serif;direction:rtl;font-size:1.5rem;line-height:1.7;border-radius:16px;padding:6px 12px}
+.picked div{background:var(--ok);color:#fff;animation:pop .3s}
+@keyframes pop{from{transform:scale(.8)}}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{background:var(--soft);border:2px solid var(--line);width:100%;min-height:52px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{min-height:1.5em;margin:6px 0;color:var(--bad);font-weight:500}
+footer{text-align:center;color:var(--sub);font-size:.85rem;margin-top:24px;line-height:1.7}
+footer a{color:var(--pri2);text-decoration:underline;font-weight:600}
+/* latar hijau-kuning */
+:root{--bg:#e3f7d4;--bg2:#fff6bf;--ink:#24391f;--sub:#5f7a52;--pri:#2e9e4f;--pri2:#1f7a3a;--gold:#f5b800;--soft:#eaf7dc;--line:#c9e7b2;--shadow:0 10px 28px rgba(46,158,79,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10261a;--bg2:#2a3a12;--card:#173a24;--ink:#effaea;--sub:#b7d6ab;--pri:#5fd17a;--pri2:#3fb35e;--gold:#ffd02e;--soft:#1f4a2e;--line:#2f6a43}}
+:root[data-theme="dark"]{--bg:#10261a;--bg2:#2a3a12;--card:#173a24;--ink:#effaea;--sub:#b7d6ab;--pri:#5fd17a;--pri2:#3fb35e;--gold:#ffd02e;--soft:#1f4a2e;--line:#2f6a43}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="marq"><div class="tr"><span>🌟 Selamat datang di game edukasi hafalan surat pendek Juz 30 by IZUHA COMPANY 🌟</span><span>🌟 Selamat datang di game edukasi hafalan surat pendek Juz 30 by IZUHA COMPANY 🌟</span><span>🌟 Selamat datang di game edukasi hafalan surat pendek Juz 30 by IZUHA COMPANY 🌟</span><span>🌟 Selamat datang di game edukasi hafalan surat pendek Juz 30 by IZUHA COMPANY 🌟</span></div></div>
+<header>
+<h1>⭐ Petualangan Hafiz Kecil</h1>
+<div class="mini">Menuju Menara Cahaya · Surat Pendek Juz 30</div>
+<div class="prog"><i id="bar"></i></div>
+<div class="mini" id="stat"></div>
+</header>
+<main id="app"></main>
+<footer>Ketuk pulau untuk mulai bertualang. Ulangi sampai lancar ya! 💙<br>Powered by IZUHA COMPANY TEAM ©2026 · WA <a href="https://wa.me/6285263700456" target="_blank" rel="noopener">085263700456</a></footer>
+</div>
+<script>
+var S=[
+{n:"An-Nas",i:"Pulau Pelindung",e:"🛡️",ar:"سُورَةُ النَّاسِ",t:"Malam itu gelap dan Bintang merasa takut. Ibu berkata, “Ayo berlindung kepada Allah, Tuhan, Raja, dan Sembahan kita semua!” Takutnya pun hilang.",a:[["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","Katakanlah: Aku berlindung kepada Tuhan manusia."],["مَلِكِ النَّاسِ","Raja manusia."],["إِلَٰهِ النَّاسِ","Sembahan manusia."],["مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","Dari kejahatan bisikan setan yang bersembunyi."],["الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","Yang membisikkan kejahatan ke dalam dada manusia."],["مِنَ الْجِنَّةِ وَالنَّاسِ","Dari golongan jin dan manusia."]]},
+{n:"Al-Falaq",i:"Pulau Fajar",e:"🌅",ar:"سُورَةُ الْفَلَقِ",t:"Matahari hampir terbit di Pulau Fajar. Kita meminta Allah, Tuhan yang menguasai waktu subuh, untuk menjaga kita dari semua yang jahat.",a:[["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ","Katakanlah: Aku berlindung kepada Tuhan yang menguasai subuh."],["مِنْ شَرِّ مَا خَلَقَ","Dari kejahatan makhluk yang Dia ciptakan."],["وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ","Dan dari kejahatan malam apabila telah gelap gulita."],["وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ","Dan dari kejahatan penyihir yang meniup pada buhul-buhul tali."],["وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ","Dan dari kejahatan orang yang dengki apabila ia dengki."]]},
+{n:"Al-Ikhlas",i:"Pulau Satu-Satunya",e:"💎",ar:"سُورَةُ الْإِخْلَاصِ",t:"Di pulau ini ada permata bertuliskan satu kata: Ahad! Allah itu Maha Esa, tempat kita meminta, dan tidak ada yang menyamai-Nya.",a:[["قُلْ هُوَ اللَّهُ أَحَدٌ","Katakanlah: Dialah Allah, Yang Maha Esa."],["اللَّهُ الصَّمَدُ","Allah tempat meminta segala sesuatu."],["لَمْ يَلِدْ وَلَمْ يُولَدْ","Dia tidak beranak dan tidak diperanakkan."],["وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","Dan tidak ada sesuatu pun yang setara dengan Dia."]]},
+{n:"An-Nasr",i:"Pulau Kemenangan",e:"🏆",ar:"سُورَةُ النَّصْرِ",t:"Pertolongan Allah datang, dan banyak orang berbondong-bondong masuk Islam. Saat bahagia, kita bertasbih dan bersyukur kepada Allah.",a:[["إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ","Apabila telah datang pertolongan Allah dan kemenangan."],["وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا","Dan engkau melihat manusia masuk agama Allah berbondong-bondong."],["فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا","Maka bertasbihlah dengan memuji Tuhanmu dan mohonlah ampun kepada-Nya. Sungguh, Dia Maha Penerima tobat."]]},
+{n:"Al-Kautsar",i:"Pulau Nikmat",e:"🌴",ar:"سُورَةُ الْكَوْثَرِ",t:"Allah memberi Nabi Muhammad ﷺ nikmat yang sangat banyak. Maka kita bersyukur dengan shalat dan berbagi kepada sesama.",a:[["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ","Sungguh, Kami telah memberimu nikmat yang banyak."],["فَصَلِّ لِرَبِّكَ وَانْحَرْ","Maka shalatlah karena Tuhanmu, dan berkurbanlah."],["إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ","Sungguh, orang yang membencimu dialah yang terputus dari kebaikan."]]},
+{n:"Quraisy",i:"Pulau Kafilah",e:"🐪",ar:"سُورَةُ قُرَيْشٍ",t:"Kafilah unta suku Quraisy berdagang ke Yaman saat musim dingin dan ke Syam saat musim panas. Allah memberi mereka makanan dan rasa aman.",a:[["لِإِيلَافِ قُرَيْشٍ","Karena kebiasaan orang-orang Quraisy."],["إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ","Yaitu kebiasaan mereka bepergian pada musim dingin dan musim panas."],["فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ","Maka hendaklah mereka menyembah Tuhan pemilik rumah ini (Ka’bah)."],["الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ","Yang memberi makan mereka agar tidak lapar dan mengamankan mereka dari rasa takut."]]},
+{n:"Al-Fil",i:"Pulau Gajah",e:"🐘",ar:"سُورَةُ الْفِيلِ",t:"Pasukan bergajah datang ingin merobohkan Ka’bah. Allah mengirim burung-burung kecil pembawa batu, dan pasukan itu pun gagal.",a:[["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ","Tidakkah engkau perhatikan bagaimana Tuhanmu berbuat terhadap pasukan bergajah?"],["أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ","Bukankah Dia telah menjadikan tipu daya mereka sia-sia?"],["وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ","Dan Dia mengirimkan kepada mereka burung-burung yang berbondong-bondong,"],["تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ","yang melempari mereka dengan batu dari tanah yang terbakar."],["فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ","Lalu Dia menjadikan mereka seperti daun-daun yang dimakan ulat."]]},
+{n:"Al-‘Asr",i:"Pulau Waktu",e:"⏳",ar:"سُورَةُ الْعَصْرِ",t:"Jam pasir emas terus berputar. Agar waktu tidak sia-sia, kita beriman, berbuat baik, dan saling mengingatkan dalam kebenaran dan kesabaran.",a:[["وَالْعَصْرِ","Demi masa."],["إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ","Sungguh, manusia benar-benar dalam kerugian,"],["إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ","kecuali orang yang beriman, mengerjakan kebajikan, saling menasihati untuk kebenaran, dan saling menasihati untuk kesabaran."]]}
+];
+var $=function(x){return document.getElementById(x)},app=$("app");
+var done={},k=0,step=0,ai=0,ord=[],p=0,au=null;
+try{done=JSON.parse(localStorage.getItem("juz30")||"{}")}catch(e){done={}}
+function save(){try{localStorage.setItem("juz30",JSON.stringify(done))}catch(e){}}
+function cnt(){var n=0;for(var x in done)if(done[x])n++;return n}
+function updStat(){var n=cnt();$("bar").style.width=(n/S.length*100)+"%";$("stat").textContent="⭐ "+n+" dari "+S.length+" pulau selesai"}
+function map(){
+updStat();step=0;
+var h='<div class="map">';
+S.forEach(function(s,j){
+var st=done[j]?"done":(j===0||done[j-1])?"open":"lock";
+h+='<button class="isle '+st+'" data-a="go" data-v="'+j+'"'+(st==="lock"?" disabled":"")+'><span class="ie">'+(st==="lock"?"🔒":s.e)+'</span><b>'+(j+1)+'. '+s.n+'</b><small>'+s.i+'</small>'+(done[j]?'<em>⭐⭐⭐</em>':'')+'</button>'});
+h+='</div>';
+if(cnt()===S.length)h='<div class="card"><div class="big">🏰</div><h2>Masya Allah! Menara Cahaya tercapai!</h2><p>Kamu sudah menaklukkan semua pulau. Hebat, Hafiz Kecil! 🎉</p></div>'+h;
+app.innerHTML=h}
+function story(){
+var s=S[k];
+app.innerHTML='<div class="card"><div class="mini">Pulau '+(k+1)+' dari '+S.length+'</div><div class="big">'+s.e+'</div><h2>'+s.i+'</h2><div class="sn">'+s.ar+'</div><div class="bubble">⭐ <b>Bintang:</b> '+s.t+'</div><div class="row"><button data-a="map">🗺️ Peta</button><button class="pri" data-a="learn">Ayo belajar! →</button></div></div>'}
+function learn(){
+var s=S[k],a=s.a[ai],last=ai===s.a.length-1;
+app.innerHTML='<div class="card"><div class="dots">'+s.n+' · Ayat '+(ai+1)+' dari '+s.a.length+'</div><div class="ar">'+a[0]+'</div><div class="arti">'+a[1]+'</div><div class="msg" id="msg" style="color:var(--sub)"></div><div class="row"><button data-a="say">🔊 Dengarkan</button></div><div class="row"><button data-a="'+(ai?"pa":"story")+'">← Kembali</button><button class="pri" data-a="'+(last?"game":"na")+'">'+(last?"Mulai tantangan 🎮":"Lanjut →")+'</button></div></div>'}
+function shuf(n){var o=[],j,t;for(j=0;j<n;j++)o.push(j);
+do{for(j=n-1;j>0;j--){var r=Math.floor(Math.random()*(j+1));t=o[j];o[j]=o[r];o[r]=t}}while(n>1&&o.every(function(v,q){return v===q}));return o}
+function game(){
+var s=S[k];
+if(step!==2){step=2;ord=shuf(s.a.length);p=0}
+var h='<div class="card"><h2>🎮 Susun ayatnya!</h2><div class="mini">Ketuk ayat sesuai urutan yang benar</div><div class="picked">';
+for(var j=0;j<p;j++)h+='<div>'+s.a[j][0]+'</div>';
+h+='</div><div class="msg" id="msg"></div><div class="opts">';
+ord.forEach(function(v){if(v>=p)h+='<button class="opt" data-a="pick" data-v="'+v+'">'+s.a[v][0]+'</button>'});
+app.innerHTML=h+'</div><div class="row"><button data-a="learn0">📖 Belajar lagi</button></div></div>'}
+function win(){
+var s=S[k];done[k]=true;save();updStat();
+var nx=k+1<S.length;
+app.innerHTML='<div class="card"><div class="big">🎉</div><h2>Hebat! Pulau '+s.i+' selesai!</h2><div style="font-size:2rem">⭐⭐⭐</div><p>Kamu berhasil menyusun '+s.ar+'. Kunci cahaya baru kamu dapatkan! 🔑</p><div class="row"><button data-a="map">🗺️ Peta</button>'+(nx?'<button class="pri" data-a="go" data-v="'+(k+1)+'">Pulau berikutnya →</button>':'')+'</div></div>'}
+function say(){
+var t=S[k].a[ai][0];
+if("speechSynthesis" in window&&window.SpeechSynthesisUtterance){
+try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.6;u.onerror=online;speechSynthesis.speak(u);return}catch(e){}}
+online()}
+function online(){
+try{if(au)au.pause();au=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q="+encodeURIComponent(S[k].a[ai][0]));var q=au.play();if(q&&q.catch)q.catch(note)}catch(e){note()}}
+function note(){var m=$("msg");if(m)m.textContent="Suara belum bisa diputar. Cek internet ya 🙏"}
+app.onclick=function(e){
+var b=e.target.closest("[data-a]");if(!b)return;
+var a=b.getAttribute("data-a"),v=+b.getAttribute("data-v");
+if(a==="go"){k=v;ai=0;story()}
+else if(a==="map")map();
+else if(a==="story")story();
+else if(a==="learn"){ai=0;learn()}
+else if(a==="learn0"){step=0;ai=0;learn()}
+else if(a==="na"){ai++;learn()}
+else if(a==="pa"){ai--;learn()}
+else if(a==="say")say();
+else if(a==="game"){step=0;game()}
+else if(a==="pick"){
+if(v===p){p++;if(p===S[k].a.length)win();else game()}
+else{b.classList.add("shake");$("msg").textContent="Belum tepat, coba lagi ya 💪"}}
+};
+map();
+</script>
+</body>
+</html>
