@@ -8,6 +8,8 @@
 | `firestore.rules` | Aturan keamanan database |
 | `manifest.webmanifest` | Data aplikasi PWA (nama, warna, ikon) |
 | `sw.js` | Service worker: situs lebih cepat dan sebagian jalan offline |
+| `images/trio.webp` | Foto bertiga I, Zu, dan Ha (latar transparan) |
+| `images/kid-i.webp`, `kid-zu.webp`, `kid-ha.webp` | Tiap anak terpisah, dipakai untuk avatar profil dan kartu kenalan |
 | `icons/` | Ikon aplikasi (lingkaran biru IZH for kidz) |
 | `games/hadist-30.html` | Game 30 Hadist Pilihan |
 | `games/hafiz-kecil.html` | Game Petualangan Hafiz Kecil (latar hijau-kuning) |

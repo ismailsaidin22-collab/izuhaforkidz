@@ -1,8 +1,8 @@
 // Naikkan nomor versi setiap kali file situs diubah, supaya HP memakai versi terbaru.
-const V = 'izk-v1';
+const V = 'izk-v4';
 const FILES = ['./', 'index.html', 'auth.js', 'firebase-config.js', 'manifest.webmanifest',
   'games/hadist-30.html', 'games/hafiz-kecil.html', 'games/puzzle-huruf-angka.html',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+  'images/trio.webp', 'images/kid-i.webp', 'images/kid-zu.webp', 'images/kid-ha.webp', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
 });
